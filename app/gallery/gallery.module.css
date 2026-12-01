@@ -1,0 +1,71 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.card,
+.figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+.card a,
+.cover,
+.figure img {
+  display: block;
+}
+.card a:focus-visible {
+  outline-offset: -3px;
+}
+.cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.cardText,
+.figure figcaption {
+  padding: 1rem;
+}
+.cardText span {
+  color: var(--red);
+  font-weight: 700;
+}
+.cardText h2 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0.4rem 0;
+}
+.cardText p {
+  margin: 0;
+}
+.cardText p,
+.figure figcaption,
+.metadata {
+  color: var(--muted);
+}
+.figure img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--soft);
+}
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/components/reader-feedback.css";
+import { EntryAd } from "@/components/entry-ad";
 
 export const metadata: Metadata = {
   title: "सूत्रधार न्यूज | सत्यसँग जोडिएको खबर",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ne">
-      <body>{children}</body>
+      <body>{children}<EntryAd /></body>
     </html>
   );
 }

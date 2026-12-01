@@ -1,0 +1,70 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 16px;
+  width: min(620px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  color: #fff;
+  background: #0c2238;
+  box-shadow: 0 28px 90px #09142470;
+  overflow: auto;
+}
+.dialog::backdrop {
+  background: #071322c9;
+}
+:global(body):has(.dialog[open]) {
+  overflow: hidden;
+}
+.surface {
+  min-width: 0;
+}
+.bar,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+}
+.bar span {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.bar button,
+.footer button {
+  min-height: 44px;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  background: #ffffff14;
+  color: #fff;
+  cursor: pointer;
+}
+.bar button {
+  width: 44px;
+  font: 400 1.6rem/1 sans-serif;
+}
+.footer {
+  justify-content: flex-end;
+}
+.footer button {
+  padding: 0 14px;
+}
+.creative {
+  display: grid;
+  place-items: center;
+  background: #071825;
+}
+.creative img {
+  width: 100%;
+  max-height: min(62dvh, 560px);
+  display: block;
+  object-fit: contain;
+}
+.surface :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
