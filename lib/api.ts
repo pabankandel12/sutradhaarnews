@@ -1,6 +1,6 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://sutradhaarnews-api.onrender.com/api/v1";
 export class ApiHttpError extends Error {
-  constructor(public readonly status: number) { super(`API request failed: ${status}`); }
+  constructor(public readonly status: number, message = `API request failed: ${status}`) { super(message); }
 }
 
 export type ApiArticle = {
@@ -23,6 +23,6 @@ export async function browserApi<T>(path:string, options:RequestInit={}) {
   const token = typeof window!=="undefined" ? localStorage.getItem("sutradhaar_reader_token") : null;
   const response=await fetch(`${API_URL}${path}`,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:`Bearer ${token}`}:{ }),...options.headers}});
   const body=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(Array.isArray(body.message)?body.message.join(", "):body.message||"अनुरोध पूरा भएन");
+  if(!response.ok) throw new ApiHttpError(response.status, Array.isArray(body.message)?body.message.join(", "):body.message||"अनुरोध पूरा भएन");
   return body as T;
 }

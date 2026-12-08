@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ne">
+    <html lang="ne" data-scroll-behavior="smooth">
       <body>{children}<EntryAd /></body>
     </html>
   );

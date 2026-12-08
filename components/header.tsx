@@ -11,21 +11,7 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { Logo } from "./logo";
-
-const nav = [
-  ["गृहपृष्ठ", "/"],
-  ["समाचार", "/category/samachar"],
-  ["राजनीति", "/category/rajniti"],
-  ["अर्थ", "/category/artha"],
-  ["समाज", "/category/samaj"],
-  ["प्रदेश", "/category/pradesh"],
-  ["खेलकुद", "/category/khelkud"],
-  ["मनोरञ्जन", "/category/manoranjan"],
-  ["प्रविधि", "/category/prabidhi"],
-  ["विश्व", "/category/bishwo"],
-  ["विचार", "/category/bichar"],
-  ["फोटो", "/gallery"],
-];
+import { useNavigationCategories } from "@/lib/category-navigation";
 const weekdays: Record<string, string> = {
   Sunday: "आइतबार",
   Monday: "सोमबार",
@@ -53,6 +39,12 @@ const digits = (value: string) =>
   value.replace(/[0-9]/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
 export function Header() {
   const pathname = usePathname();
+  const categories = useNavigationCategories();
+  const nav = [
+    ["गृहपृष्ठ", "/"],
+    ...categories.map(({ name, slug }) => [name, "/category/" + encodeURIComponent(slug)]),
+    ["फोटो", "/gallery"],
+  ];
   const [open, setOpen] = useState(false),
     [date, setDate] = useState(""),
     [signedIn, setSignedIn] = useState(false);

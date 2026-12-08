@@ -1,0 +1,217 @@
+.surface {
+  background: #f5f4f0;
+  min-height: 52vh;
+  padding: clamp(22px, 4vw, 48px) 0 clamp(48px, 7vw, 88px);
+}
+.frame {
+  max-width: 1120px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  color: #505e6e;
+  font-size: 0.875rem;
+  margin-bottom: 18px;
+}
+.breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumb [aria-current] {
+  color: var(--navy);
+  font-weight: 700;
+}
+.masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 58px);
+  border-top: 4px solid var(--red-bright);
+  border-radius: 0 0 3px 3px;
+  color: white;
+  background: linear-gradient(105deg, #0b203a 40%, #193953);
+}
+.masthead::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  width: clamp(280px, 45vw, 530px);
+  aspect-ratio: 1;
+  right: -10%;
+  top: -73%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 23px,
+    #e8edf01d 24px 25px,
+    transparent 26px 39px
+  );
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+}
+.identityCopy {
+  min-width: 0;
+}
+.monogram {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 9vw, 104px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff62;
+  outline: 1px solid #ffffff36;
+  outline-offset: 5px;
+  border-radius: 50%;
+  font: 700 clamp(1.3rem, 3vw, 2.15rem) / 1.2 var(--headline);
+  color: white;
+  background: #0e2944;
+}
+.kicker,
+.subtitle {
+  margin: 0;
+  color: #dfebf3;
+}
+.kicker {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.kicker span {
+  padding-inline: 0.25rem;
+  color: #ff9aa5;
+}
+.identity h1 {
+  margin: 0.27rem 0 0.38rem;
+  font-size: clamp(1.9rem, 4.8vw, 3.65rem);
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.subtitle {
+  font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(14px, 3vw, 28px);
+  margin-top: 24px;
+}
+.card,
+.notice {
+  min-width: 0;
+  padding: clamp(19px, 3.2vw, 34px);
+  background: white;
+  border: 1px solid #dedfdc;
+  border-radius: 3px;
+}
+.notice {
+  margin: 24px 0 0;
+}
+.notice p {
+  margin: 0 0 0.85rem;
+}
+.eyebrow {
+  margin: 0;
+  color: var(--red);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+.card h2 {
+  margin: 0.2rem 0 0.9rem;
+  font-size: clamp(1.38rem, 2.4vw, 1.8rem);
+  color: var(--navy);
+}
+.details {
+  margin: 0 0 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.details > div {
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.details dt {
+  color: #556478;
+  font-size: 0.875rem;
+}
+.details dd {
+  margin: 0;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.signOut,
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #c4ccd4;
+  border-radius: 3px;
+  color: var(--navy);
+  background: white;
+  font-weight: 700;
+}
+.signOut:hover,
+.retry:hover {
+  background: #eef2f6;
+  border-color: var(--navy);
+}
+.shortcuts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.shortcuts li {
+  border-bottom: 1px solid var(--line);
+}
+.shortcuts a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 2vw, 14px);
+  min-height: 62px;
+  padding: 0.6rem 0.35rem;
+}
+.shortcuts a:hover {
+  background: #f4f6f8;
+}
+.shortcutIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  color: var(--navy);
+  background: #edf1f5;
+  border-radius: 3px;
+}
+.shortcutCopy {
+  display: grid;
+}
+.shortcutCopy strong {
+  color: var(--navy);
+}
+.shortcutCopy > span {
+  color: #556478;
+  font-size: 0.875rem;
+}
+.arrow {
+  color: var(--red);
+}
+@media (max-width: 680px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .identity {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .masthead::after {
+    top: -46%;
+    right: -40%;
+  }
+}

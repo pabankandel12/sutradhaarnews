@@ -1,4 +1,4 @@
-/* Read-only QA against local published content. Requires Playwright in NODE_PATH. */
+/* Read-only QA against a public API or public-api-fixture.cjs. Requires Playwright in NODE_PATH. */
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const base = process.env.WEB_TEST_URL || "http://localhost:3102";
@@ -89,7 +89,7 @@ const api = process.env.API_TEST_URL || "http://localhost:4000/api/v1";
     assert.equal(await size.getAttribute("aria-pressed"), "true");
     assert.deepEqual(errors, []);
     console.log(
-      "PASS: 28 real-content route/viewport checks, unique headings, skip-link targets, mobile menu/Escape, article text-size control, and no client runtime exceptions.",
+      "PASS: 28 populated route/viewport checks, unique headings, skip-link targets, mobile menu/Escape, article text-size control, and no client runtime exceptions.",
     );
   } finally {
     await browser.close();

@@ -13,6 +13,8 @@ const base = process.env.WEB_TEST_URL || "http://localhost:3000";
       viewport: { width: 375, height: 660 },
     });
     const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     let requests = 0,
       broken = false;
     await context.route("**/api/v1/ads/popup", (route) => {
@@ -48,6 +50,7 @@ const base = process.env.WEB_TEST_URL || "http://localhost:3000";
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await dialog.count(), 0);
     assert.equal(requests, seenRequests);
+    assert.deepEqual(errors, []);
     const other = await context.newPage();
     broken = true;
     await context.route("**/absent-creative.jpg", (route) =>

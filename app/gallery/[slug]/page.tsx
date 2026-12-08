@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ApiHttpError, publicApi } from "@/lib/api";
 import { galleryDate, galleryPhotoCount, type Gallery } from "@/lib/galleries";
+import { decodeRouteSegment } from "@/lib/route-segment";
 import styles from "../gallery.module.css";
 
 async function getGallery(slug: string) {
@@ -22,7 +23,7 @@ export default async function GalleryPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const gallery = await getGallery((await params).slug);
+  const gallery = await getGallery(decodeRouteSegment((await params).slug));
   const date = galleryDate(gallery.publishedAt);
   return (
     <>

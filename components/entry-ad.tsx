@@ -41,23 +41,23 @@ export function EntryAd() {
 
   useEffect(() => {
     if (wasShown()) return;
-    const controller = new AbortController();
-    const deadline = window.setTimeout(() => controller.abort(), 6000);
+    let active = true;
+    const signal = AbortSignal.timeout(6000);
     void (async () => {
       try {
         const response = await fetch(API_URL + "/ads/popup", {
-          signal: controller.signal,
+          signal,
           credentials: "omit",
           cache: "no-store",
         });
         if (!response.ok) return;
         const result: { ad?: EntryAd | null } = await response.json();
         const imageUrl = safeUrl(result.ad?.imageUrl);
-        if (!result.ad || !imageUrl || controller.signal.aborted) return;
+        if (!result.ad || !imageUrl || !active || signal.aborted) return;
         const image = new Image();
         image.src = imageUrl;
         await image.decode();
-        if (!controller.signal.aborted && !wasShown())
+        if (active && !signal.aborted && !wasShown())
           setAd({
             ...result.ad,
             imageUrl,
@@ -65,13 +65,10 @@ export function EntryAd() {
           });
       } catch {
         // An unavailable or broken ad must never block the news.
-      } finally {
-        window.clearTimeout(deadline);
       }
     })();
     return () => {
-      window.clearTimeout(deadline);
-      controller.abort();
+      active = false;
     };
   }, []);
 

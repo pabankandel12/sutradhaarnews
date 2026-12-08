@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { Logo } from "./logo";
+import { useNavigationCategories } from "@/lib/category-navigation";
+import { privacyUrl, termsUrl } from "@/lib/policy-links";
 export function Footer() {
+  const categories = useNavigationCategories();
   return (
     <footer className="footer">
       <div className="container footer-statement">
@@ -22,16 +27,17 @@ export function Footer() {
         </div>
         <div>
           <h3>समाचार</h3>
-          <Link href="/category/rajniti">राजनीति</Link>
-          <Link href="/category/artha">अर्थ</Link>
-          <Link href="/category/khelkud">खेलकुद</Link>
-          <Link href="/category/bishwo">विश्व</Link>
+          {categories.slice(0, 6).map(({ id, name, slug }) => (
+            <Link key={id} href={"/category/" + encodeURIComponent(slug)}>{name}</Link>
+          ))}
         </div>
         <div>
           <h3>हेर्नुहोस्</h3>
           <Link href="/gallery">फोटो ग्यालरी</Link>
           <Link href="/search">खोज</Link>
           <Link href="/register">पाठक खाता</Link>
+          {termsUrl && <a href={termsUrl}>प्रयोगका सर्त</a>}
+          {privacyUrl && <a href={privacyUrl}>गोपनीयता नीति</a>}
         </div>
         <div>
           <h3>सम्पर्क</h3>

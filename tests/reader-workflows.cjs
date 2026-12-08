@@ -3,13 +3,24 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const base = process.env.WEB_TEST_URL || "http://127.0.0.1:3102";
 (async () => {
-  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  const browser = await chromium.launch({
+    headless: true,
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+  });
   try {
     const page = await browser.newPage({
       viewport: { width: 1440, height: 900 },
     });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (message) => {
+      if (
+        /unhandledRejection.*AbortError|signal is aborted without reason/.test(
+          message.text(),
+        )
+      )
+        errors.push(message.text());
+    });
     let loggedIn = false;
     await page.route("**/api/v1/**", async (route) => {
       const url = new URL(route.request().url()),
@@ -29,6 +40,7 @@ const base = process.env.WEB_TEST_URL || "http://127.0.0.1:3102";
       if (path.endsWith("/articles/public/page")) {
         const q = url.searchParams.get("q"),
           p = Number(url.searchParams.get("page") || 1);
+        if (p === 1) assert.equal(url.searchParams.has("page"), false);
         if (q === "slow") {
           await new Promise((r) => setTimeout(r, 800));
         }

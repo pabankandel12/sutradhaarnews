@@ -1,10 +1,11 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { StoryList } from "@/components/story-list";
 import { apiArticleToStory } from "@/lib/content";
 import { ApiArticle, ApiCategory, ApiPage, publicApi } from "@/lib/api";
+import { decodeRouteSegment } from "@/lib/route-segment";
 
 export default async function CategoryPage({
   params,
@@ -13,9 +14,12 @@ export default async function CategoryPage({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ page?: string }>;
 }) {
-  const { slug } = await params,
+  const { slug: segment } = await params,
     { page = "1" } = await searchParams;
-  const pageNumber = Math.max(1, Number.parseInt(page, 10) || 1);
+  const slug = decodeRouteSegment(segment);
+  const requested = typeof page === "string" && /^\d+$/.test(page) ? Number(page) : 1;
+  const pageNumber = Number.isSafeInteger(requested) && requested >= 1 && requested <= 1_000_000 ? requested : 1;
+  const href = `/category/${encodeURIComponent(slug)}`;
   // Older deployed API versions reject a string `page=1`; omit the default page
   // so category navigation remains compatible during rolling deployments.
   const pageQuery = pageNumber > 1 ? `&page=${pageNumber}` : "";
@@ -27,6 +31,9 @@ export default async function CategoryPage({
   ]);
   const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
+  const lastPage = Math.max(1, result.meta.totalPages);
+  if (pageNumber > lastPage)
+    redirect(lastPage === 1 ? href : `${href}?page=${lastPage}`);
   const stories = result?.data.map(apiArticleToStory) || [];
   return (
     <>
@@ -56,22 +63,12 @@ export default async function CategoryPage({
               </div>
             )}
             {result && result.meta.totalPages > 1 && (
-              <nav className="pagination">
-                <Link
-                  aria-disabled={pageNumber <= 1}
-                  href={`/category/${encodeURIComponent(slug)}?page=${Math.max(1, pageNumber - 1)}`}
-                >
-                  अघिल्लो
-                </Link>
+              <nav className="pagination" aria-label="समाचार पृष्ठहरू">
+                {pageNumber > 1 && <Link href={pageNumber === 2 ? href : `${href}?page=${pageNumber - 1}`}>अघिल्लो</Link>}
                 <span>
                   पृष्ठ {result.meta.page} / {result.meta.totalPages}
                 </span>
-                <Link
-                  aria-disabled={pageNumber >= result.meta.totalPages}
-                  href={`/category/${encodeURIComponent(slug)}?page=${Math.min(result.meta.totalPages, pageNumber + 1)}`}
-                >
-                  अर्को
-                </Link>
+                {pageNumber < lastPage && <Link href={`${href}?page=${pageNumber + 1}`}>अर्को</Link>}
               </nav>
             )}
           </div>

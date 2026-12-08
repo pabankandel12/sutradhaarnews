@@ -28,13 +28,12 @@ export default function SearchPage() {
       return;
     }
     let active = true;
-    const controller = new AbortController();
     setLoading(true);
     setError("");
     const timer = setTimeout(() => {
       browserApi<ApiPage<ApiArticle>>(
-        `/articles/public/page?q=${encodeURIComponent(q)}&page=${page}`,
-        { signal: controller.signal },
+        `/articles/public/page?q=${encodeURIComponent(q)}${page > 1 ? `&page=${page}` : ""}`,
+        { signal: AbortSignal.timeout(30_000) },
       )
         .then((result) => {
           if (active) {
@@ -58,7 +57,6 @@ export default function SearchPage() {
     return () => {
       active = false;
       clearTimeout(timer);
-      controller.abort();
     };
   }, [query, page]);
   const changeQuery = (value: string) => {
